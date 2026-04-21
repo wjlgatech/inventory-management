@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -126,6 +127,15 @@ export default {
       status: 'Status',
       expectedDelivery: 'Expected Delivery',
       actualDelivery: 'Actual Delivery'
+    },
+    restockingSection: 'Submitted Restocking Orders',
+    restockingTable: {
+      orderId: 'Order ID',
+      items: 'Items',
+      totalValue: 'Total Value',
+      status: 'Status',
+      placed: 'Placed',
+      expectedDelivery: 'Expected Delivery'
     }
   },
 
@@ -185,6 +195,29 @@ export default {
       change: 'Change',
       trend: 'Trend',
       period: 'Period'
+    }
+  },
+
+  // Restocking
+  restocking: {
+    title: 'Restocking Planner',
+    description: 'Allocate budget and generate restock recommendations from demand forecasts',
+    budgetLabel: 'Available Budget',
+    budgetSummary: 'Budget: {budget} | Recommended spend: {spend} | Remaining: {remaining}',
+    recommendations: 'Recommended Items to Restock',
+    noRecommendations: 'No items match your budget. Try increasing the budget.',
+    noMatchingSku: 'No inventory cost data available for this item.',
+    placeOrder: 'Place Order',
+    orderPlaced: 'Restocking order placed successfully!',
+    orderError: 'Failed to place order. Please try again.',
+    table: {
+      sku: 'SKU',
+      itemName: 'Item Name',
+      forecastedDemand: 'Forecasted Demand',
+      quantity: 'Qty to Order',
+      unitCost: 'Unit Cost',
+      totalCost: 'Total Cost',
+      trend: 'Trend'
     }
   },
 

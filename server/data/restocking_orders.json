@@ -1,0 +1,58 @@
+[
+  {
+    "id": "RST-1776793389531",
+    "items": [
+      {
+        "sku": "PSU-501",
+        "name": "5V 10A Switching Power Supply",
+        "quantity": 252,
+        "unit_cost": 18.99
+      }
+    ],
+    "total_value": 4785.48,
+    "status": "Submitted",
+    "order_date": "2026-04-21T17:43:09.531Z",
+    "expected_delivery": "2026-04-28T17:43:09.531Z",
+    "notes": null
+  },
+  {
+    "id": "RST-1776793435321",
+    "items": [
+      {
+        "sku": "PWM-404",
+        "name": "PWM Motor Controller",
+        "quantity": 1400,
+        "unit_cost": 15.5
+      },
+      {
+        "sku": "PRS-203",
+        "name": "Pressure Sensor Module",
+        "quantity": 1100,
+        "unit_cost": 12.75
+      },
+      {
+        "sku": "MCU-401",
+        "name": "8-bit Microcontroller",
+        "quantity": 900,
+        "unit_cost": 8.25
+      },
+      {
+        "sku": "MCU-402",
+        "name": "32-bit ARM Microcontroller",
+        "quantity": 850,
+        "unit_cost": 6.5
+      },
+      {
+        "sku": "SPR-602",
+        "name": "Compression Spring",
+        "quantity": 108,
+        "unit_cost": 12.25
+      }
+    ],
+    "total_value": 49998.0,
+    "status": "Submitted",
+    "order_date": "2026-04-21T17:43:55.321Z",
+    "expected_delivery": "2026-04-28T17:43:55.321Z",
+    "notes": null
+  }
+]

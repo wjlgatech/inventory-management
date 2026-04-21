@@ -5,6 +5,43 @@
       <p>{{ t('orders.description') }}</p>
     </div>
 
+    <div v-if="restockingOrders.length > 0" class="card restocking-section">
+      <div class="card-header restocking-header" @click="showRestocking = !showRestocking">
+        <h3 class="card-title">
+          <span class="toggle-indicator">{{ showRestocking ? '▼' : '▶' }}</span>
+          {{ t('orders.restockingSection') }} ({{ restockingOrders.length }})
+        </h3>
+      </div>
+      <div v-if="showRestocking">
+        <div v-if="restockingLoading" class="loading">{{ t('common.loading') }}</div>
+        <div v-else-if="restockingError" class="error">{{ restockingError }}</div>
+        <div v-else class="table-container">
+          <table class="orders-table restocking-table">
+            <thead>
+              <tr>
+                <th>{{ t('orders.restockingTable.orderId') }}</th>
+                <th>{{ t('orders.restockingTable.items') }}</th>
+                <th>{{ t('orders.restockingTable.totalValue') }}</th>
+                <th>{{ t('orders.restockingTable.status') }}</th>
+                <th>{{ t('orders.restockingTable.placed') }}</th>
+                <th>{{ t('orders.restockingTable.expectedDelivery') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="order in restockingOrders" :key="order.id">
+                <td><strong>{{ order.id }}</strong></td>
+                <td>{{ order.items.length }} item{{ order.items.length !== 1 ? 's' : '' }}</td>
+                <td><strong>{{ currencySymbol }}{{ order.total_value.toLocaleString() }}</strong></td>
+                <td><span class="badge info">{{ order.status }}</span></td>
+                <td>{{ formatDate(order.order_date) }}</td>
+                <td>{{ formatDate(order.expected_delivery) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <div v-if="loading" class="loading">{{ t('common.loading') }}</div>
     <div v-else-if="error" class="error">{{ error }}</div>
     <div v-else>
@@ -96,6 +133,11 @@ export default {
     const error = ref(null)
     const orders = ref([])
 
+    const restockingOrders = ref([])
+    const restockingLoading = ref(false)
+    const restockingError = ref(null)
+    const showRestocking = ref(true)
+
     // Use shared filters
     const {
       selectedPeriod,
@@ -153,13 +195,32 @@ export default {
       })
     }
 
-    onMounted(loadOrders)
+    const loadRestockingOrders = async () => {
+      try {
+        restockingLoading.value = true
+        restockingError.value = null
+        restockingOrders.value = await api.getRestockingOrders()
+      } catch (err) {
+        restockingError.value = 'Failed to load restocking orders: ' + err.message
+      } finally {
+        restockingLoading.value = false
+      }
+    }
+
+    onMounted(() => {
+      loadOrders()
+      loadRestockingOrders()
+    })
 
     return {
       t,
       loading,
       error,
       orders,
+      restockingOrders,
+      restockingLoading,
+      restockingError,
+      showRestocking,
       getOrdersByStatus,
       getOrderStatusClass,
       formatDate,
@@ -172,6 +233,30 @@ export default {
 </script>
 
 <style scoped>
+.restocking-section {
+  margin-bottom: 1.5rem;
+}
+
+.restocking-header {
+  cursor: pointer;
+  user-select: none;
+}
+
+.restocking-header:hover {
+  background-color: #f8fafc;
+}
+
+.toggle-indicator {
+  display: inline-block;
+  margin-right: 0.5rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.restocking-table {
+  table-layout: auto;
+}
+
 /* Fixed table layout to prevent column shifting */
 .orders-table {
   table-layout: fixed;

@@ -6,6 +6,7 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充計画',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -126,6 +127,15 @@ export default {
       status: 'ステータス',
       expectedDelivery: '予定配達日',
       actualDelivery: '実際の配達日'
+    },
+    restockingSection: '提出済み補充注文',
+    restockingTable: {
+      orderId: '注文ID',
+      items: '品目',
+      totalValue: '合計金額',
+      status: 'ステータス',
+      placed: '発注日',
+      expectedDelivery: '予定配達日'
     }
   },
 
@@ -185,6 +195,29 @@ export default {
       change: '変化',
       trend: 'トレンド',
       period: '期間'
+    }
+  },
+
+  // Restocking
+  restocking: {
+    title: '補充計画',
+    description: '予算を配分し、需要予測から補充推奨を生成する',
+    budgetLabel: '利用可能予算',
+    budgetSummary: '予算: {budget} | 推奨支出: {spend} | 残額: {remaining}',
+    recommendations: '補充推奨品目',
+    noRecommendations: '予算に合う品目がありません。予算を増やしてください。',
+    noMatchingSku: 'この品目のコストデータがありません。',
+    placeOrder: '注文を出す',
+    orderPlaced: '補充注文が正常に送信されました！',
+    orderError: '注文の送信に失敗しました。再試行してください。',
+    table: {
+      sku: 'SKU',
+      itemName: '品目名',
+      forecastedDemand: '予測需要',
+      quantity: '注文数量',
+      unitCost: '単価',
+      totalCost: '合計コスト',
+      trend: 'トレンド'
     }
   },
 
